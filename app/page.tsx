@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <main className="home">
       <section className="hero">
-        <h1>Purchase Requisition Portal Docs</h1>
+        <h1>Cloud Requisition Management Docs</h1>
         <p>
           Step-by-step guides for every role, from creating a requisition to receiving goods. Pick your role to get
           started, or press <kbd>Ctrl K</kbd> to search.

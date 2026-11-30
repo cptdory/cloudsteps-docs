@@ -125,6 +125,10 @@ def convert(path):
                 break
             blocks.append({'type': 'image', 'src': f'/manual-images/{slug}/{used[src]}', 'alt': alt})
     # drop the Word table-of-contents section (the portal builds its own)
+    # some manuals have a plain "Contents" paragraph (not a heading) followed by the TOC lines
+    if blocks and blocks[0]['type'] == 'p' and ''.join(r['t'] for r in blocks[0]['runs']).strip().lower() in ('contents', 'table of contents'):
+        while blocks and blocks[0]['type'] not in ('h2', 'h3', 'h4'):
+            blocks.pop(0)
     cleaned, skip = [], False
     for b in blocks:
         if b['type'] == 'h2':

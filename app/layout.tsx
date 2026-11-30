@@ -6,8 +6,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { buildSearchIndex } from "@/lib/manuals";
 
 export const metadata: Metadata = {
-  title: { default: "Purchase Requisition Portal Docs", template: "%s – PR Portal Docs" },
-  description: "User manuals for every role in the Purchase Requisition Portal.",
+  title: { default: "Cloud Requisition Management Docs", template: "%s – Cloud Requisition Management Docs" },
+  description: "User manuals for every role in Cloud Requisition Management.",
 };
 
 const themeInit = `try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}`;
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <path d="M12 3 2 21h20z" />
               </svg>
               <span className="sep">/</span>
-              <span className="brand-name">PR Portal</span>
+              <span className="brand-name">Cloud Requisition Management</span>
             </Link>
             <nav className="topnav">
               <Link href="/docs/requestor-user-manual">Docs</Link>
