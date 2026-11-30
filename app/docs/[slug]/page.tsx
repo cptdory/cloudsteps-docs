@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Blocks from "@/components/Blocks";
 import Toc from "@/components/Toc";
-import { getHeadings, getManual, getManualSlugs } from "@/lib/manuals";
+import { getAllManuals, getHeadings, getManual, getManualSlugs } from "@/lib/manuals";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,16 +24,16 @@ export default async function ManualPage({ params }: Props) {
   const { slug } = await params;
   const m = getManual(slug);
   if (!m) notFound();
-  const slugs = getManualSlugs();
-  const i = slugs.indexOf(slug);
-  const prev = i > 0 ? getManual(slugs[i - 1]) : undefined;
-  const next = i < slugs.length - 1 ? getManual(slugs[i + 1]) : undefined;
+  const siblings = getAllManuals().filter((x) => x.group === m.group);
+  const i = siblings.findIndex((x) => x.slug === slug);
+  const prev = siblings[i - 1];
+  const next = siblings[i + 1];
   const toc = getHeadings(m).map((h) => ({ id: h.id, text: h.text, level: h.type === "h2" ? 2 : 3 }));
 
   return (
     <>
       <article className="doc">
-        <div className="crumbs">Docs / User manuals / {m.role}</div>
+        <div className="crumbs">Docs / {m.group} / {m.role}</div>
         <h1>{m.title}</h1>
         <p className="lead">{m.description}</p>
         <Blocks blocks={m.blocks} />

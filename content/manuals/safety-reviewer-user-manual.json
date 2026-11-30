@@ -1,5 +1,6 @@
 {
   "slug": "safety-reviewer-user-manual",
+  "group": "Purchase Requisition",
   "role": "Safety Reviewer",
   "title": "Safety Reviewer User Manual",
   "description": "Review requisitions for safety compliance before they proceed.",

@@ -8,6 +8,12 @@ function Runs({ runs }: { runs: Run[] }) {
         let el: React.ReactNode = r.t;
         if (r.b) el = <strong>{el}</strong>;
         if (r.i) el = <em>{el}</em>;
+        if (r.href)
+          el = (
+            <a href={r.href} target="_blank" rel="noopener noreferrer" className="ext-link">
+              {el}
+            </a>
+          );
         return <span key={i}>{el}</span>;
       })}
     </>
@@ -16,24 +22,29 @@ function Runs({ runs }: { runs: Run[] }) {
 
 const stepMatch = /^(Step\s+\d+\.?)\s*(.*)$/;
 
+type Li = Extract<Block, { type: "li" }>;
+
 export default function Blocks({ blocks }: { blocks: Block[] }) {
   const out: React.ReactNode[] = [];
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
     if (b.type === "li") {
-      const items: Extract<Block, { type: "li" }>[] = [];
-      while (i < blocks.length && blocks[i].type === "li") items.push(blocks[i++] as never);
-      i--;
-      const Tag = items[0].ordered ? "ol" : "ul";
+      const items: Li[] = [];
+      let j = i;
+      while (j < blocks.length && blocks[j].type === "li") items.push(blocks[j++] as Li);
       out.push(
-        <Tag key={i} className="doc-list">
+        <div key={i} className="doc-list">
           {items.map((li, k) => (
-            <li key={k} style={{ marginLeft: li.level * 20 }}>
-              <Runs runs={li.runs} />
-            </li>
+            <div key={k} className="li" style={{ marginLeft: li.level * 24 }}>
+              <span className={`li-label ${li.ordered ? "num" : ""}`}>{li.label}</span>
+              <span className="li-body">
+                <Runs runs={li.runs} />
+              </span>
+            </div>
           ))}
-        </Tag>,
+        </div>,
       );
+      i = j - 1;
     } else if (b.type === "h2" || b.type === "h3" || b.type === "h4") {
       const H = b.type;
       out.push(
@@ -44,6 +55,36 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
       );
     } else if (b.type === "image") {
       out.push(<ZoomImage key={i} src={b.src} alt={b.alt} />);
+    } else if (b.type === "caption") {
+      out.push(
+        <p key={i} className="caption">
+          <Runs runs={b.runs} />
+        </p>,
+      );
+    } else if (b.type === "table") {
+      const [head, ...rest] = b.rows;
+      out.push(
+        <div key={i} className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                {head.map((c, k) => (
+                  <th key={k}>{c.map((p, n) => <div key={n}><Runs runs={p} /></div>)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rest.map((row, r) => (
+                <tr key={r}>
+                  {row.map((c, k) => (
+                    <td key={k}>{c.map((p, n) => <div key={n}><Runs runs={p} /></div>)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      );
     } else if (b.type === "callout") {
       out.push(
         <aside key={i} className="callout">
@@ -62,17 +103,14 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
       } else if (stepMatch.test(text)) {
         // "Step 3. Fill in the General FastTab." -> badge + text
         const m = text.match(stepMatch)!;
-        const first = b.runs[0];
         const rest: Run[] = [];
         let consumed = 0;
         for (const r of b.runs) {
           const start = consumed;
           consumed += r.t.length;
           if (consumed <= m[1].length) continue;
-          const cut = Math.max(0, m[1].length - start);
-          rest.push({ ...r, t: start < m[1].length ? r.t.slice(cut).trimStart() : r.t });
+          rest.push({ ...r, t: start < m[1].length ? r.t.slice(m[1].length - start).trimStart() : r.t });
         }
-        void first;
         out.push(
           <p key={i} className="step">
             <span className="step-badge">{m[1].replace(/\.$/, "")}</span>

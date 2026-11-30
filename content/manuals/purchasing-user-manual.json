@@ -1,5 +1,6 @@
 {
   "slug": "purchasing-user-manual",
+  "group": "Purchase Requisition",
   "role": "Purchasing",
   "title": "Purchasing User Manual",
   "description": "Process approved requisitions, source items and manage purchase orders.",
@@ -1737,6 +1738,7 @@
       "type": "li",
       "ordered": false,
       "level": 0,
+      "label": "•",
       "runs": [
         {
           "t": "Item lines (Stock):",
@@ -1765,6 +1767,7 @@
       "type": "li",
       "ordered": false,
       "level": 0,
+      "label": "•",
       "runs": [
         {
           "t": "G/L Account (Non-Stock) and Fixed Asset lines:",

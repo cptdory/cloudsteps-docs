@@ -1,5 +1,6 @@
 {
   "slug": "warehouse-user-manual",
+  "group": "Purchase Requisition",
   "role": "Warehouse",
   "title": "Warehouse User Manual",
   "description": "Receive goods, manage inventory movements and fulfil requisitions.",
@@ -1139,6 +1140,7 @@
       "type": "li",
       "ordered": false,
       "level": 0,
+      "label": "•",
       "runs": [
         {
           "t": "Business Central:",
@@ -1167,6 +1169,7 @@
       "type": "li",
       "ordered": false,
       "level": 0,
+      "label": "•",
       "runs": [
         {
           "t": "Portal:",
@@ -2538,6 +2541,7 @@
       "type": "li",
       "ordered": false,
       "level": 0,
+      "label": "•",
       "runs": [
         {
           "t": "Business Central:",
@@ -2566,6 +2570,7 @@
       "type": "li",
       "ordered": false,
       "level": 0,
+      "label": "•",
       "runs": [
         {
           "t": "Portal:",
@@ -3795,6 +3800,7 @@
       "type": "li",
       "ordered": false,
       "level": 0,
+      "label": "•",
       "runs": [
         {
           "t": "Business Central:",
@@ -3823,6 +3829,7 @@
       "type": "li",
       "ordered": false,
       "level": 0,
+      "label": "•",
       "runs": [
         {
           "t": "Portal:",

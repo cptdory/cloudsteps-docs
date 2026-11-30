@@ -1,5 +1,6 @@
 {
   "slug": "request-reviewer-user-manual",
+  "group": "Purchase Requisition",
   "role": "Request Reviewer",
   "title": "Request Reviewer User Manual",
   "description": "Review submitted requisitions and approve, reject or return them for changes.",
