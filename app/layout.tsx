@@ -23,9 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="topbar">
           <div className="topbar-inner">
             <Link href="/" className="brand">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 3 2 21h20z" />
-              </svg>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="Cloudsteps" className="brand-logo" />
               <span className="sep">/</span>
               <span className="brand-name">Cloud Requisition Management</span>
             </Link>
