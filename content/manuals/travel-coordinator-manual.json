@@ -1,6 +1,6 @@
 {
   "slug": "travel-coordinator-manual",
-  "group": "Purchase Requisition",
+  "group": "Requisition (Portal)",
   "role": "Travel Coordinator",
   "title": "Travel Coordinator Manual",
   "description": "Handle travel-related requisitions and bookings.",
